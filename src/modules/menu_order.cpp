@@ -28,6 +28,18 @@ static int pickQty[MENU_ITEM_COUNT];
 
 static int msgTimer = 0;        // "add at least one item" message time
 
+// colour of the food (used for small pictures)
+static int itemColor[MENU_ITEM_COUNT] =
+{
+    COLOR(235, 175, 70),  COLOR(225, 175, 100), COLOR(225, 170, 90),
+    COLOR(230, 160, 70),  COLOR(25, 70, 160),   COLOR(30, 140, 60)
+};
+
+int getMenuItemColor(int item)
+{
+    return itemColor[item];
+}
+
 const char* getMenuItemName(int item)
 {
     return itemName[item];
@@ -264,7 +276,7 @@ static void drawSprite(int cx, int cy)
     mOval(cx, cy, 0, -22, 5, 5, COLOR(150, 210, 80));
 }
 
-static void drawFoodPicture(int item, int cx, int cy)
+void drawFoodPicture(int item, int cx, int cy)
 {
     if (item == 0) drawPizza(cx, cy);
     if (item == 1) drawSandwich(cx, cy);
